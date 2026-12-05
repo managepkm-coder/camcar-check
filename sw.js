@@ -6,9 +6,8 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  // 같은 출처의 다른 앱(photos/) 캐시는 지우지 않도록 shift-* 만 정리
   e.waitUntil(caches.keys()
-    .then((ks) => Promise.all(ks.filter((k) => k.startsWith('shift-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then((ks) => Promise.all(ks.filter((k) => k.startsWith('shift-') && k !== CACHE).map((k) => caches.delete(k)))) // 같은 사이트의 보험 앱 캐시는 건드리지 않음
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
